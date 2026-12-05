@@ -12,8 +12,11 @@ Sito vetrina statico per supporto tecnico-documentale a privati, studi e imprese
 ## Avvio locale
 Aprire `index.html` oppure eseguire `python3 -m http.server 8000` dalla radice.
 
+## Test
+Eseguire `node --test tests/request.test.cjs` per verificare composizione del messaggio WhatsApp e validazione.
+
 ## Pubblicazione
-Per GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root). La pagina non richiede build.
+GitHub conserva il codice sorgente. Per il sito commerciale scegliere un hosting statico compatibile con l'uso aziendale e collegarlo al ramo main. La pagina non richiede build. GitHub Pages ha restrizioni sull'uso per attività commerciali: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 Prima dell'apertura commerciale verificare dati identificativi del titolare, informativa privacy, condizioni dei servizi e attivazione del risponditore automatico su WhatsApp Business. Non sono presenti server, pagamenti, tracker o moduli di archiviazione delle richieste. Il modulo genera soltanto un collegamento a WhatsApp.
 
 ## Roadmap
@@ -21,7 +24,8 @@ Prima dell'apertura commerciale verificare dati identificativi del titolare, inf
 - [x] CTA e richiesta guidata WhatsApp
 - [x] Pacchetti B2B e FAQ
 - [ ] Verifica dati identificativi e informativa privacy
-- [ ] Attivazione GitHub Pages e controllo URL pubblico
+- [x] Caricamento sorgenti e test nel repository GitHub
+- [ ] Collegamento a hosting compatibile con l'uso commerciale e controllo URL pubblico
 - [ ] Verifica risponditore automatico e orari d'ufficio
 - [ ] Pagine dedicate ai servizi, contatti e piano acquisizione clienti
 - [ ] Valutare CRM e automazioni con conservazione dati concordata
