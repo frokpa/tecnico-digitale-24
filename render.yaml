@@ -1,0 +1,17 @@
+services:
+  - type: web
+    runtime: static
+    name: tecnico-digitale-24
+    branch: main
+    buildCommand: node --test tests/request.test.cjs && mkdir -p dist && cp index.html request.js dist/
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
