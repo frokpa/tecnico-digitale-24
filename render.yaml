@@ -3,7 +3,7 @@ services:
     runtime: static
     name: tecnico-digitale-24
     branch: main
-    buildCommand: node --test tests/request.test.cjs && mkdir -p dist && cp index.html request.js dist/
+    buildCommand: node --test tests/request.test.cjs && mkdir -p dist && cp index.html request.js robots.txt sitemap.xml dist/
     staticPublishPath: ./dist
     headers:
       - path: /*
