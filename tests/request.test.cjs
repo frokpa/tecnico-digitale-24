@@ -7,6 +7,7 @@ const script = fs.readFileSync(path.join(__dirname, '../request.js'), 'utf8');
 function setup(valid = true) {
   const elements = {
     'request-form': {reportValidity: () => valid, addEventListener: (_, fn) => elements.submit = fn},
+    'request-privacy': {checked: true},
     profile: {value: 'Impresa edile'},
     service: {value: 'Verbali e report'},
     urgency: {value: 'Da concordare'},
@@ -36,4 +37,9 @@ test('non apre WhatsApp se il modulo non è valido', () => {
 test('omette descrizione vuota', () => {
   const app = setup(); app.elements.description.value = ' '; app.submit();
   assert.doesNotMatch(new URL(app.result().destination).searchParams.get('text'), /Descrizione:/);
+});
+
+test('non apre WhatsApp senza presa visione privacy', () => {
+  const app = setup(); app.elements['request-privacy'].checked = false; app.submit();
+  assert.equal(app.result().destination, undefined);
 });
