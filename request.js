@@ -11,7 +11,7 @@
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!document.getElementById("request-privacy").checked || !form.reportValidity()) return;
     const profile = document.getElementById("profile").value;
     const urgency = document.getElementById("urgency").value;
     const description = document.getElementById("description").value.trim();
